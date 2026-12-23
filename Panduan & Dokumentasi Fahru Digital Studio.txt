@@ -1,0 +1,59 @@
+========================================================================
+                    FAHRU DIGITAL STUDIO (FDS)
+        Katalog Aplikasi Web PWA, Software & Jasa IT Custom
+========================================================================
+
+1. ISI FOLDER
+------------------------------------------------------------------------
+Folder ini berisi 2 file utama yang saling terhubung:
+- index.html  : Halaman Etalase khusus PEMBELI (publik, tanpa tombol admin)
+                Berisi katalog 14 produk unggulan, pencarian, filter
+                kategori, keranjang belanja, Checkout WhatsApp, dan
+                section Jasa IT & Program Custom.
+- admin.html  : Halaman Panel Admin & Brankas Link PRIVAT (dilindungi PIN)
+                Berisi statistik, tambah/edit/hapus produk, brankas link
+                Google Drive & PIN akses produk, tombol Salin Pesan WA,
+                serta fitur Export/Import JSON.
+
+2. AKSES & INFORMASI KONTAK
+------------------------------------------------------------------------
+- WhatsApp Resmi : 0815 1319 1333
+- Email          : jasa.in00@gmail.com
+- PIN Admin Awal : 2026 (Segera ubah lewat menu "Ubah PIN" setelah login)
+
+3. CARA DEPLOY KE GITHUB PAGES (VIA HP ANDROID / LAPTOP)
+------------------------------------------------------------------------
+1) Ekstrak file ZIP menggunakan ZArchiver (Android) atau Extract All (PC)
+   sehingga muncul file index.html dan admin.html.
+2) Buat repository baru di GitHub (status: Public), misalnya:
+   fahru-digital-studio
+3) Buka repository tersebut di browser (Chrome di HP wajib centang
+   "Situs desktop"), lalu pilih "uploading an existing file".
+4) Unggah index.html dan admin.html (taruh langsung di root, jangan di
+   dalam subfolder lagi), lalu klik "Commit changes".
+5) Masuk ke tab Settings -> Pages -> pada bagian Branch ubah dari "None"
+   menjadi "main" (folder "/ (root)"), lalu klik "Save".
+6) Tunggu 1-2 menit, link website akan aktif:
+   - Link Pembeli : https://USERNAME.github.io/fahru-digital-studio/
+   - Link Admin   : https://USERNAME.github.io/fahru-digital-studio/admin.html
+
+4. CARA INSTALL SEBAGAI APLIKASI (PWA)
+------------------------------------------------------------------------
+Kedua halaman (index.html & admin.html) sudah mendukung PWA dan bisa
+di-install terpisah di Android maupun Laptop/PC:
+- Klik tombol "Install" di bagian header aplikasi, ATAU
+- Android (Chrome/Edge) : Menu titik tiga -> Tambahkan ke layar utama.
+- Laptop (Chrome/Edge)  : Klik ikon Install di sisi kanan address bar.
+- iPhone/iPad (Safari)  : Ikon Share -> Add to Home Screen.
+
+5. SINKRONISASI & BACKUP DATA
+------------------------------------------------------------------------
+- Kedua file membaca database lokal browser dengan key: fds_catalog_v1
+- Perubahan yang disimpan di admin.html otomatis tampil di index.html
+  selama dibuka pada browser dan domain yang sama.
+- Gunakan tombol "Export JSON" di admin.html untuk mencadangkan data
+  katalog atau memindahkannya ke perangkat lain lewat "Import JSON".
+
+========================================================================
+       (c) 2026 Fahru Digital Studio — Hak cipta dilindungi.
+========================================================================
