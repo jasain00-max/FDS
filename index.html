@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>Fahru Digital Studio — Katalog Aplikasi Web & Jasa IT</title>
+<style>
+  :root {
+    --navy: #0f172a;
+    --navy-light: #1e293b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --success-hover: #15803d;
+    --danger: #dc2626;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 60px;
+  }
+  a { text-decoration: none; color: inherit; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-text h1 { font-size: 1.05rem; font-weight: 800; color: var(--navy); line-height: 1.15; }
+  .brand-text p { font-size: 0.72rem; color: var(--muted); }
+  .nav-actions { display: flex; align-items: center; gap: 8px; flex: 1; justify-content: flex-end; min-width: 240px; }
+  .search-box {
+    position: relative;
+    flex: 1;
+    max-width: 320px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 9px 12px 9px 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f1f5f9;
+    font-size: 0.88rem;
+    outline: none;
+    transition: all 0.2s;
+  }
+  .search-box input:focus { border-color: var(--primary); background: #fff; }
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 0.9rem;
+    pointer-events: none;
+  }
+  .btn-install {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--navy);
+    color: #fff;
+    padding: 9px 13px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .btn-install:hover { background: var(--navy-light); }
+  .btn-cart {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .btn-cart:hover { background: var(--primary-hover); }
+  .cart-badge {
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    min-width: 18px;
+    text-align: center;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 40px 0 36px;
+    margin-bottom: 24px;
+  }
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 720px;
+  }
+  .hero-pill {
+    display: inline-block;
+    align-self: flex-start;
+    background: rgba(245, 158, 11, 0.18);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .hero h2 { font-size: clamp(1.5rem, 3.2vw, 2.2rem); font-weight: 800; line-height: 1.2; }
+  .hero p { color: #cbd5e1; font-size: 0.95rem; }
+
+  /* Filter Pills */
+  .filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0 18px;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .pill:hover { border-color: var(--primary); color: var(--primary); }
+  .pill.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  /* Product Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1); }
+  .card-top { cursor: pointer; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .badge-cat { background: #eff6ff; color: #1d4ed8; }
+  .badge-tag { background: #fef3c7; color: #b45309; }
+  .card h3 { font-size: 1.02rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .card-desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+  .price-strike { font-size: 0.8rem; color: #94a3b8; text-decoration: line-through; }
+  .price-now { font-size: 1.15rem; font-weight: 800; color: var(--navy); }
+  .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-demo, .btn-add {
+    padding: 9px 10px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .btn-demo {
+    background: #f1f5f9;
+    color: var(--navy);
+    border: 1px solid var(--border);
+  }
+  .btn-demo:hover { background: #e2e8f0; }
+  .btn-add {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-add:hover { background: var(--primary-hover); }
+
+  /* Services Section */
+  .services {
+    margin-top: 44px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 20px;
+    padding: 32px 24px;
+    box-shadow: var(--shadow);
+  }
+  .services-head { max-width: 680px; margin-bottom: 24px; }
+  .services-head h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 8px; }
+  .services-head p { color: #cbd5e1; font-size: 0.92rem; }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .service-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .service-card h4 { font-size: 0.95rem; font-weight: 700; color: #fcd34d; margin-bottom: 6px; }
+  .service-card p { font-size: 0.82rem; color: #cbd5e1; }
+  .btn-wa-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--success);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+  .btn-wa-cta:hover { background: var(--success-hover); }
+
+  /* Footer */
+  footer {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.84rem;
+  }
+  footer a { color: var(--primary); font-weight: 600; }
+
+  /* Modal / Drawer */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .modal-head h3 { font-size: 1.15rem; font-weight: 800; color: var(--navy); }
+  .close-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: var(--navy);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .feat-list { list-style: none; margin: 12px 0 18px; display: grid; gap: 6px; }
+  .feat-list li { font-size: 0.86rem; color: #334155; padding-left: 20px; position: relative; }
+  .feat-list li::before { content: "✓"; color: var(--success); font-weight: 800; position: absolute; left: 0; }
+  .modal-btns { display: grid; gap: 8px; margin-top: 14px; }
+  .btn-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .btn-wa { background: var(--success); color: #fff; }
+  .btn-wa:hover { background: var(--success-hover); }
+  .btn-secondary { background: #f1f5f9; color: var(--navy); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: #e2e8f0; }
+
+  /* Cart Items */
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cart-item-title { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+  .cart-item-price { font-size: 0.82rem; color: var(--muted); }
+  .btn-del {
+    background: #fee2e2;
+    color: var(--danger);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin: 14px 0;
+    color: var(--navy);
+  }
+  .form-group { margin-bottom: 10px; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .form-group input, .form-group textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 0.88rem;
+    font-family: inherit;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); }
+  .empty-state { text-align: center; padding: 36px 16px; color: var(--muted); grid-column: 1 / -1; }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    z-index: 200;
+    display: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="16" fill="#0f172a"/>
+        <path d="M16 18H48V26H25V30H42V38H25V46H16V18Z" fill="#f59e0b"/>
+        <circle cx="46" cy="44" r="5" fill="#3b82f6"/>
+      </svg>
+      <div class="brand-text">
+        <h1>Fahru Digital Studio</h1>
+        <p>Aplikasi Web PWA &amp; Jasa IT</p>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari aplikasi atau software...">
+      </div>
+      <button class="btn-install" id="installBtn">📲 Install</button>
+      <button class="btn-cart" id="cartBtn">🛒 <span class="cart-badge" id="cartBadge">0</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="hero-pill">⚡ SIAP PAKAI • BISA DI-INSTALL DI ANDROID &amp; LAPTOP</span>
+    <h2>Katalog Software &amp; Aplikasi Web Siap Pakai</h2>
+    <p>Pilih aplikasi yang Anda butuhkan untuk operasional bisnis, logistik, pendidikan, maupun marketing. Semua produk bisa langsung dicoba, ringan, dan langsung terhubung ke WhatsApp kami.</p>
+  </div>
+</section>
+
+<main class="container">
+  <div class="filters" id="filterBar"></div>
+  <div class="grid" id="productGrid"></div>
+
+  <section class="services">
+    <div class="services-head">
+      <h2>Butuh Jasa IT &amp; Program Custom?</h2>
+      <p>Selain menjual aplikasi siap pakai, <strong>Fahru Digital Studio</strong> juga melayani jasa pembuatan dan perbaikan sistem sesuai kebutuhan usaha, sekolah, atau kantor Anda.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <h4>📱 Pembuatan Aplikasi &amp; Software</h4>
+        <p>Aplikasi web PWA, kasir, absensi, stok gudang, atau sistem operasional custom siap install di HP Android &amp; PC.</p>
+      </div>
+      <div class="service-card">
+        <h4>🌐 Pembuatan Website</h4>
+        <p>Landing page produk, website katalog toko online, profil usaha/sekolah, dan halaman portofolio profesional.</p>
+      </div>
+      <div class="service-card">
+        <h4>💻 Servis &amp; Troubleshooting Komputer</h4>
+        <p>Install ulang, optimasi performa laptop/PC lemot, perbaikan error software, dan setup perangkat kerja.</p>
+      </div>
+      <div class="service-card">
+        <h4>🗄️ Perbaikan &amp; Manajemen Database</h4>
+        <p>Perbaikan database bermasalah, migrasi data Excel/CSV, backup sistem, dan sinkronisasi cloud.</p>
+      </div>
+      <div class="service-card">
+        <h4>🤖 Otomasi &amp; Integrasi Sistem</h4>
+        <p>Otomasi alur kerja, integrasi Google Sheets, webhook, dan notifikasi WhatsApp untuk mempercepat kerja tim.</p>
+      </div>
+    </div>
+    <a id="serviceWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-cta">💬 Konsultasi Gratis via WhatsApp</a>
+  </section>
+
+  <footer>
+    <p>Hubungi Kami: <a id="footerWaLink" href="#" target="_blank" rel="noopener noreferrer">WhatsApp 0815 1319 1333</a> • Email: <a href="mailto:jasa.in00@gmail.com">jasa.in00@gmail.com</a></p>
+    <p style="margin-top:6px;">© 2026 Fahru Digital Studio. Hak cipta dilindungi.</p>
+  </footer>
+</main>
+
+<!-- Modal Detail Produk -->
+<div class="overlay" id="detailOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <span class="badge badge-cat" id="detailCat"></span>
+        <h3 id="detailTitle" style="margin-top:6px;"></h3>
+      </div>
+      <button class="close-btn" onclick="closeModal('detailOverlay')">×</button>
+    </div>
+    <div class="price-row">
+      <span class="price-strike" id="detailStrike"></span>
+      <span class="price-now" id="detailPrice"></span>
+    </div>
+    <p id="detailDesc" style="font-size:0.9rem;color:#334155;"></p>
+    <ul class="feat-list" id="detailFeats"></ul>
+    <div class="modal-btns">
+      <a id="detailDemoBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-block btn-secondary">👁️ Coba Live Demo</a>
+      <button id="detailAddBtn" class="btn-block btn-add">🛒 Tambah ke Keranjang</button>
+      <a id="detailWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-block btn-wa">💬 Beli Langsung via WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Keranjang -->
+<div class="overlay" id="cartOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🛒 Keranjang Pesanan</h3>
+      <button class="close-btn" onclick="closeModal('cartOverlay')">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-total">
+      <span>Total Bayar</span>
+      <span id="cartTotal">Rp 0</span>
+    </div>
+    <div class="form-group">
+      <label>Nama Pembeli</label>
+      <input type="text" id="buyerName" placeholder="Contoh: Budi Santoso">
+    </div>
+    <div class="form-group">
+      <label>Catatan (Opsional)</label>
+      <textarea id="buyerNote" rows="2" placeholder="Contoh: Minta panduan pasang di Android"></textarea>
+    </div>
+    <div class="modal-btns">
+      <a id="checkoutWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-block btn-wa">💬 Checkout via WhatsApp</a>
+      <button id="copyOrderBtn" class="btn-block btn-secondary">📋 Salin Pesan Pesanan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Panduan Install -->
+<div class="overlay" id="installOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📲 Install Aplikasi di Perangkat</h3>
+      <button class="close-btn" onclick="closeModal('installOverlay')">×</button>
+    </div>
+    <p style="font-size:0.88rem;color:#334155;margin-bottom:10px;">Pasang <strong>Fahru Digital Studio</strong> agar bisa dibuka cepat seperti aplikasi asli:</p>
+    <ul class="feat-list">
+      <li><strong>Android (Chrome/Edge):</strong> Ketuk ikon titik tiga (⋮) di pojok kanan atas → pilih <em>Tambahkan ke layar utama / Install app</em>.</li>
+      <li><strong>Laptop / PC (Chrome/Edge):</strong> Klik ikon layar/install di ujung kanan kolom alamat browser → klik <em>Install</em>.</li>
+      <li><strong>iPhone / iPad (Safari):</strong> Ketuk ikon Share (kotak panah ke atas) → pilih <em>Add to Home Screen</em>.</li>
+    </ul>
+    <button class="btn-block btn-add" onclick="closeModal('installOverlay')">Mengerti</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "fds_catalog_v1";
+const WA_NUMBER = "6281513191333";
+const CATEGORIES = ["Semua", "Pendidikan", "Logistik & Lapangan", "Bisnis & Operasional", "Marketing & Finansial", "Template & E-Book"];
+
+const DEFAULT_PRODUCTS = [
+  { id: "p1", name: "LogSupir — Ekspedisi & Kargo", category: "Logistik & Lapangan", badge: "Best Seller", price: 49000, strike: 99000, desc: "Aplikasi pencatatan pengiriman kargo & armada untuk supir gudang (J&T, JNE, SPX, Lazada, Shopee).", features: ["Input resi & surat jalan cepat", "Rekap harian & bulanan", "Siap install PWA di Android"], demo: "", drive: "", pin: "LOGSUPIR26" },
+  { id: "p2", name: "GudangKu Pro — Penerimaan Barang & GRN", category: "Logistik & Lapangan", badge: "PWA Ready", price: 79000, strike: 149000, desc: "Kelola penerimaan barang gudang dan cetak bukti Goods Received Note (GRN) rapi otomatis.", features: ["Cetak & PDF GRN instan", "Riwayat barang masuk", "Mode offline tanpa kuota"], demo: "", drive: "", pin: "" },
+  { id: "p3", name: "AdminCore Field — Absensi GPS & Swafoto", category: "Logistik & Lapangan", badge: "PWA Ready", price: 99000, strike: 199000, desc: "Aplikasi absensi karyawan lapangan berbasis titik GPS, swafoto kamera, dan laporan tugas.", features: ["Absensi GPS & selfie", "Klaim reimburse & tugas", "Sinkronisasi data cepat"], demo: "", drive: "", pin: "" },
+  { id: "p4", name: "AdminCore Pro — Absensi & Kas/Bank", category: "Bisnis & Operasional", badge: "Terlengkap", price: 129000, strike: 249000, desc: "Dashboard admin terpadu untuk absensi tim, database bendahara, kas tunai, dan mutasi bank.", features: ["Rekap absensi & gaji", "Buku kas & bank rapi", "Ekspor CSV & JSON"], demo: "", drive: "", pin: "" },
+  { id: "p5", name: "OfficeSuite Pro — PWA Dokumen, Excel & Slide", category: "Bisnis & Operasional", badge: "PWA Ready", price: 69000, strike: 149000, desc: "Suite produktivitas kantor terintegrasi mirip Office langsung di browser (Word, Excel, Slide, Notes).", features: ["Mendukung DOCX, XLSX, CSV, PDF", "Auto-save lokal aman", "Presentasi & grafik Canvas"], demo: "", drive: "", pin: "" },
+  { id: "p6", name: "Kasir Laundry Offline PWA", category: "Bisnis & Operasional", badge: "Best Seller", price: 59000, strike: 119000, desc: "Aplikasi kasir dan pencatatan order laundry kiloan/satuan lengkap dengan nota WhatsApp.", features: ["Offline tanpa internet", "Status cucian & pelanggan", "Kirim nota ke WA pelanggan"], demo: "", drive: "", pin: "" },
+  { id: "p7", name: "StokKu — Manajemen Stok & Inventaris", category: "Bisnis & Operasional", badge: "UMKM", price: 49000, strike: 99000, desc: "Pantau stok barang masuk, keluar, dan peringatan stok menipis untuk toko maupun gudang kecil.", features: ["Scan & cari barang cepat", "Peringatan stok minimum", "Laporan mutasi rapi"], demo: "", drive: "", pin: "" },
+  { id: "p8", name: "LKPD Studio Pro — Generator Lembar Kerja SD", category: "Pendidikan", badge: "Favorit Guru", price: 79000, strike: 159000, desc: "Pembuat Lembar Kerja Peserta Didik (LKPD) Kurikulum Merdeka siap cetak untuk SD.", features: ["Format rapi siap cetak PDF", "Berbagai mata pelajaran SD", "Hemat waktu guru"], demo: "", drive: "", pin: "" },
+  { id: "p9", name: "Paket Modul Ajar SD/SMP Lengkap", category: "Pendidikan", badge: "Bundle", price: 99000, strike: 229000, desc: "Kumpulan modul ajar interaktif Kurikulum Merdeka berbagai mapel siap pakai & edit.", features: ["Siap pakai & edit", "Rapi per kelas & mapel", "Akses selamanya"], demo: "", drive: "", pin: "" },
+  { id: "p10", name: "Korektor & Sinkronisasi E-Rapor Otomatis", category: "Pendidikan", badge: "Terbaru", price: 89000, strike: 179000, desc: "Bantu guru menilai ujian siswa, rekap nilai otomatis, dan siapkan format E-Rapor lebih cepat.", features: ["Rekap nilai otomatis", "Statistik ketuntasan siswa", "Siap impor Excel"], demo: "", drive: "", pin: "" },
+  { id: "p11", name: "AfiliasiPro — Dasbor Komisi & Brankas Link", category: "Marketing & Finansial", badge: "PWA Ready", price: 49000, strike: 99000, desc: "Simpan semua link affiliate rapi, pantau performa konten, dan hitung estimasi komisi.", features: ["Brankas link rapi", "Catat komisi harian", "Ringan di HP Android"], demo: "", drive: "", pin: "AFILIASI26" },
+  { id: "p12", name: "BEPPro — Kalkulator Break-Even & Modal", category: "Marketing & Finansial", badge: "Best Seller", price: 39000, strike: 79000, desc: "Hitung titik impas (BEP), margin keuntungan, dan simulasi balik modal usaha lengkap dengan grafik.", features: ["Simulasi 3 skenario usaha", "Grafik interaktif otomatis", "Ekspor ringkasan ke WA"], demo: "", drive: "", pin: "BEP2026" },
+  { id: "p13", name: "DesignStudio — Mockup Kaos, PDL & Lanyard", category: "Marketing & Finansial", badge: "Kreatif", price: 79000, strike: 149000, desc: "Desain cepat mockup kaos, baju PDL lapangan, polo, dan lanyard 20mm langsung dari browser.", features: ["Atur warna & logo mudah", "Preset kaos/PDL/lanyard", "Unduh hasil PNG tajam"], demo: "", drive: "", pin: "" },
+  { id: "p14", name: "Bundle 15+1 Template CV ATS Estetik", category: "Template & E-Book", badge: "Hemat", price: 29000, strike: 79000, desc: "Paket 15+1 template CV ramah ATS & estetik siap edit untuk melamar kerja lebih percaya diri.", features: ["Format ramah sistem ATS", "Mudah diedit di HP/PC", "Bonus surat lamaran"], demo: "", drive: "", pin: "" }
+];
+
+let products = [];
+let cart = [];
+let activeCategory = "Semua";
+let searchQuery = "";
+let deferredPrompt = null;
+
+function buildWaUrl(message) {
+  const base = "https://api.whatsapp.com/send";
+  return base + "?phone=" + WA_NUMBER + "&text=" + encodeURIComponent(message);
+}
+
+function loadProducts() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {}
+  return DEFAULT_PRODUCTS.map(p => ({ ...p }));
+}
+
+function formatRp(n) {
+  return "Rp " + Number(n || 0).toLocaleString("id-ID");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
+}
+
+function copyText(text, successMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+  } else {
+    fallbackCopy(text, successMsg);
+  }
+}
+function fallbackCopy(text, successMsg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); showToast(successMsg); } catch (e) { showToast("Gagal menyalin."); }
+  document.body.removeChild(ta);
+}
+
+function renderFilters() {
+  const bar = document.getElementById("filterBar");
+  bar.innerHTML = CATEGORIES.map(cat =>
+    `<button class="pill ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>`
+  ).join("");
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  renderFilters();
+  renderProducts();
+}
+
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  const q = searchQuery.toLowerCase();
+  const filtered = products.filter(p => {
+    const matchCat = activeCategory === "Semua" || p.category === activeCategory;
+    const matchQ = !q || p.name.toLowerCase().includes(q) || (p.desc || "").toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => `
+    <article class="card">
+      <div class="card-top" onclick="openDetail('${p.id}')">
+        <div class="badges">
+          <span class="badge badge-cat">${p.category}</span>
+          ${p.badge ? `<span class="badge badge-tag">${p.badge}</span>` : ""}
+        </div>
+        <h3>${p.name}</h3>
+        <p class="card-desc">${p.desc || ""}</p>
+        <div class="price-row">
+          ${p.strike ? `<span class="price-strike">${formatRp(p.strike)}</span>` : ""}
+          <span class="price-now">${formatRp(p.price)}</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-demo" onclick="openDemo('${p.id}')">Coba Demo</button>
+        <button class="btn-add" onclick="addToCart('${p.id}')">+ Keranjang</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function openDemo(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  if (p.demo && p.demo.trim()) {
+    window.open(p.demo.trim(), "_blank", "noopener,noreferrer");
+  } else {
+    showToast("Link demo belum tersedia, silakan hubungi WA.");
+  }
+}
+
+function openDetail(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("detailCat").textContent = p.category;
+  document.getElementById("detailTitle").textContent = p.name;
+  document.getElementById("detailStrike").textContent = p.strike ? formatRp(p.strike) : "";
+  document.getElementById("detailPrice").textContent = formatRp(p.price);
+  document.getElementById("detailDesc").textContent = p.desc || "";
+  const feats = Array.isArray(p.features) ? p.features : String(p.features || "").split(",").map(s => s.trim()).filter(Boolean);
+  document.getElementById("detailFeats").innerHTML = feats.map(f => `<li>${f}</li>`).join("");
+
+  const demoBtn = document.getElementById("detailDemoBtn");
+  if (p.demo && p.demo.trim()) {
+    demoBtn.href = p.demo.trim();
+    demoBtn.onclick = null;
+    demoBtn.style.opacity = "1";
+  } else {
+    demoBtn.href = "#";
+    demoBtn.onclick = (e) => { e.preventDefault(); showToast("Link demo belum diatur admin."); };
+    demoBtn.style.opacity = "0.65";
+  }
+
+  document.getElementById("detailAddBtn").onclick = () => { addToCart(p.id); closeModal("detailOverlay"); };
+  const waMsg = `Halo Fahru Digital Studio, saya ingin membeli langsung produk:
+- *${p.name}* (${formatRp(p.price)})
+
+Mohon info pembayaran & cara aksesnya. Terima kasih!`;
+  document.getElementById("detailWaBtn").href = buildWaUrl(waMsg);
+  document.getElementById("detailOverlay").classList.add("open");
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  if (!cart.find(c => c.id === id)) {
+    cart.push({ id: p.id, name: p.name, price: p.price });
+    showToast("Ditambahkan ke keranjang!");
+  } else {
+    showToast("Produk sudah ada di keranjang.");
+  }
+  updateCartUI();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+}
+
+function getOrderMessage() {
+  const name = document.getElementById("buyerName").value.trim() || "-";
+  const note = document.getElementById("buyerNote").value.trim() || "-";
+  const total = cart.reduce((sum, item) => sum + Number(item.price || 0), 0);
+  const lines = cart.map((item, i) => `${i + 1}. ${item.name} — ${formatRp(item.price)}`).join("
+");
+  return `Halo Fahru Digital Studio, saya ingin memesan:
+
+${lines || "(Belum ada produk dipilih)"}
+
+*Total: ${formatRp(total)}*
+Nama: ${name}
+Catatan: ${note}
+
+Mohon info pembayarannya. Terima kasih!`;
+}
+
+function updateCartUI() {
+  document.getElementById("cartBadge").textContent = cart.length;
+  const wrap = document.getElementById("cartItems");
+  if (cart.length === 0) {
+    wrap.innerHTML = `<p style="text-align:center;color:#64748b;padding:18px 0;font-size:0.88rem;">Keranjang masih kosong.</p>`;
+  } else {
+    wrap.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div>
+          <div class="cart-item-title">${item.name}</div>
+          <div class="cart-item-price">${formatRp(item.price)}</div>
+        </div>
+        <button class="btn-del" onclick="removeFromCart('${item.id}')">Hapus</button>
+      </div>
+    `).join("");
+  }
+  const total = cart.reduce((sum, item) => sum + Number(item.price || 0), 0);
+  document.getElementById("cartTotal").textContent = formatRp(total);
+  document.getElementById("checkoutWaBtn").href = buildWaUrl(getOrderMessage());
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+}
+
+function initStaticWaLinks() {
+  const serviceMsg = "Halo Fahru Digital Studio, saya ingin konsultasi Jasa IT / pembuatan program custom. Boleh dibantu?";
+  document.getElementById("serviceWaLink").href = buildWaUrl(serviceMsg);
+  document.getElementById("footerWaLink").href = buildWaUrl("Halo Fahru Digital Studio, saya ingin bertanya seputar produk & jasa IT.");
+}
+
+function setupPWA() {
+  try {
+    function makeIcon(size) {
+      const c = document.createElement("canvas");
+      c.width = size; c.height = size;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = "#f59e0b";
+      ctx.font = `bold ${Math.round(size * 0.34)}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("FDS", size / 2, size / 2);
+      return c.toDataURL("image/png");
+    }
+    const manifest = {
+      name: "Fahru Digital Studio",
+      short_name: "FDS Store",
+      start_url: "./index.html",
+      display: "standalone",
+      background_color: "#f8fafc",
+      theme_color: "#0f172a",
+      icons: [
+        { src: makeIcon(192), sizes: "192x192", type: "image/png" },
+        { src: makeIcon(512), sizes: "512x512", type: "image/png" }
+      ]
+    };
+    const mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+    const link = document.createElement("link");
+    link.rel = "manifest";
+    link.href = URL.createObjectURL(mBlob);
+    document.head.appendChild(link);
+
+    if ("serviceWorker" in navigator) {
+      const swCode = "self.addEventListener('fetch', function(e){});";
+      const swBlob = new Blob([swCode], { type: "text/javascript" });
+      navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+    }
+  } catch (e) {}
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  document.getElementById("installBtn").addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    } else {
+      document.getElementById("installOverlay").classList.add("open");
+    }
+  });
+}
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderProducts();
+});
+document.getElementById("cartBtn").addEventListener("click", () => {
+  updateCartUI();
+  document.getElementById("cartOverlay").classList.add("open");
+});
+document.getElementById("buyerName").addEventListener("input", updateCartUI);
+document.getElementById("buyerNote").addEventListener("input", updateCartUI);
+document.getElementById("copyOrderBtn").addEventListener("click", () => {
+  copyText(getOrderMessage(), "Pesan pesanan disalin!");
+});
+
+document.querySelectorAll(".overlay").forEach(ov => {
+  ov.addEventListener("click", (e) => {
+    if (e.target === ov) ov.classList.remove("open");
+  });
+});
+
+window.addEventListener("storage", (e) => {
+  if (e.key === STORAGE_KEY) {
+    products = loadProducts();
+    renderProducts();
+  }
+});
+
+products = loadProducts();
+renderFilters();
+renderProducts();
+updateCartUI();
+initStaticWaLinks();
+setupPWA();
+</script>
+</body>
+</html>

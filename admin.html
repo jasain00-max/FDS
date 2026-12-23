@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>FDS Admin — Panel Kendali & Brankas Link</title>
+<style>
+  :root {
+    --navy: #0f172a;
+    --navy-2: #1e293b;
+    --amber: #f59e0b;
+    --amber-dark: #d97706;
+    --primary: #2563eb;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 50px;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  /* Login Screen */
+  .login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--navy) 0%, #1e293b 100%);
+  }
+  .login-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .login-card h1 { font-size: 1.25rem; font-weight: 800; margin: 12px 0 4px; color: var(--navy); }
+  .login-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
+  .pin-input {
+    width: 100%;
+    text-align: center;
+    letter-spacing: 0.3em;
+    font-size: 1.2rem;
+    font-weight: 800;
+    padding: 12px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    margin-bottom: 12px;
+  }
+  .pin-input:focus { border-color: var(--amber); }
+  .btn-primary {
+    width: 100%;
+    background: var(--navy);
+    color: #fff;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--navy-2); }
+
+  /* Header */
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand h2 { font-size: 1.02rem; font-weight: 800; line-height: 1.15; }
+  .brand span { font-size: 0.72rem; color: var(--amber); font-weight: 700; }
+  .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-sm {
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(255,255,255,0.12);
+  }
+  .btn-sm:hover { background: rgba(255,255,255,0.22); }
+  .btn-amber { background: var(--amber); color: var(--navy); }
+  .btn-amber:hover { background: var(--amber-dark); }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .stat-card small { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+  .stat-card strong { display: block; font-size: 1.5rem; color: var(--navy); margin-top: 2px; }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .toolbar input {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.88rem;
+    min-width: 220px;
+    flex: 1;
+    max-width: 340px;
+  }
+  .btn-green { background: var(--success); color: #fff; padding: 9px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; }
+  .btn-blue { background: var(--primary); color: #fff; padding: 9px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; }
+  .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); padding: 9px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; }
+
+  /* Table */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 720px; }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+  th { background: #f8fafc; color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  tr:last-child td { border-bottom: none; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; }
+  .pill-ok { background: #dcfce7; color: #166534; }
+  .pill-warn { background: #fef3c7; color: #92400e; }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .act-btn { padding: 6px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; }
+  .act-copy { background: #dcfce7; color: #166534; }
+  .act-edit { background: #dbeafe; color: #1e40af; }
+  .act-del { background: #fee2e2; color: #991b1b; }
+
+  /* Modal */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 22px;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .close-btn { width: 32px; height: 32px; border-radius: 8px; background: #f1f5f9; font-weight: 700; font-size: 1.1rem; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-group { margin-bottom: 10px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-family: inherit;
+    outline: none;
+  }
+  .vault-box {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 8px;
+  }
+  .vault-box h4 { font-size: 0.82rem; color: #92400e; margin-bottom: 8px; }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    z-index: 200;
+    display: none;
+  }
+  #app { display: none; }
+</style>
+</head>
+<body>
+
+<div class="login-wrap" id="loginScreen">
+  <div class="login-card">
+    <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" rx="16" fill="#0f172a"/>
+      <path d="M16 18H48V26H25V30H42V38H25V46H16V18Z" fill="#f59e0b"/>
+      <rect x="34" y="38" width="22" height="14" rx="4" fill="#ef4444"/>
+      <text x="45" y="48" fill="#ffffff" font-size="8" font-weight="bold" text-anchor="middle" font-family="sans-serif">ADM</text>
+    </svg>
+    <h1>FDS Admin Panel</h1>
+    <p>Masukkan PIN Admin untuk mengelola katalog &amp; brankas link.</p>
+    <input type="password" id="pinInput" class="pin-input" placeholder="••••" maxlength="12">
+    <button class="btn-primary" id="loginBtn">Masuk Panel Admin</button>
+    <p style="margin-top:12px;font-size:0.75rem;color:#94a3b8;">PIN default: <strong>2026</strong></p>
+  </div>
+</div>
+
+<div id="app">
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="16" fill="#1e293b"/>
+          <path d="M16 18H48V26H25V30H42V38H25V46H16V18Z" fill="#f59e0b"/>
+          <circle cx="46" cy="44" r="5" fill="#ef4444"/>
+        </svg>
+        <div>
+          <h2>Fahru Digital Studio</h2>
+          <span>ADMIN &amp; BRANKAS PRIVAT</span>
+        </div>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-sm btn-amber" id="installBtn">📲 Install App</button>
+        <button class="btn-sm" onclick="openModal('pinOverlay')">🔑 Ubah PIN</button>
+        <a class="btn-sm" href="index.html" target="_blank">🌐 Lihat Toko</a>
+        <button class="btn-sm" onclick="logout()">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="stats">
+      <div class="stat-card"><small>Total Produk</small><strong id="statTotal">0</strong></div>
+      <div class="stat-card"><small>Link Demo Aktif</small><strong id="statDemo">0</strong></div>
+      <div class="stat-card"><small>Brankas Link Drive Siap</small><strong id="statDrive">0</strong></div>
+      <div class="stat-card"><small>Kategori Aktif</small><strong id="statCat">0</strong></div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="adminSearch" placeholder="Cari produk di katalog...">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-blue" onclick="openProductModal()">+ Tambah Produk</button>
+        <button class="btn-outline" onclick="exportJSON()">⬇ Export JSON</button>
+        <button class="btn-outline" onclick="document.getElementById('importFile').click()">⬆ Import JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none">
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Produk</th>
+            <th>Kategori</th>
+            <th>Harga</th>
+            <th>Status Link</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="productTbody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- Modal Tambah/Edit Produk -->
+<div class="overlay" id="productOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="prodModalTitle">Tambah Produk</h3>
+      <button class="close-btn" onclick="closeModal('productOverlay')">×</button>
+    </div>
+    <input type="hidden" id="editId">
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Nama Produk</label>
+        <input type="text" id="pName" placeholder="Contoh: LogSupir — Ekspedisi & Kargo">
+      </div>
+      <div class="form-group">
+        <label>Kategori</label>
+        <select id="pCat">
+          <option>Pendidikan</option>
+          <option>Logistik & Lapangan</option>
+          <option>Bisnis & Operasional</option>
+          <option>Marketing & Finansial</option>
+          <option>Template & E-Book</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Badge (Opsional)</label>
+        <input type="text" id="pBadge" placeholder="Best Seller / PWA Ready">
+      </div>
+      <div class="form-group">
+        <label>Harga Jual (Rp)</label>
+        <input type="number" id="pPrice" placeholder="49000">
+      </div>
+      <div class="form-group">
+        <label>Harga Coret (Rp)</label>
+        <input type="number" id="pStrike" placeholder="99000">
+      </div>
+      <div class="form-group full">
+        <label>Deskripsi Singkat</label>
+        <textarea id="pDesc" rows="2"></textarea>
+      </div>
+      <div class="form-group full">
+        <label>Daftar Fitur (pisahkan dengan koma)</label>
+        <input type="text" id="pFeats" placeholder="Fitur 1, Fitur 2, Fitur 3">
+      </div>
+      <div class="form-group full">
+        <label>Link Live Demo (Publik)</label>
+        <input type="text" id="pDemo" placeholder="https://demo-aplikasi.netlify.app">
+      </div>
+    </div>
+
+    <div class="vault-box">
+      <h4>🔒 Brankas Privat Admin (Tidak tampil di halaman pembeli)</h4>
+      <div class="form-group">
+        <label>Link Google Drive (File Full)</label>
+        <input type="text" id="pDrive" placeholder="https://drive.google.com/...">
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label>PIN Akses Produk (Opsional)</label>
+        <input type="text" id="pPin" placeholder="Contoh: LOGSUPIR26">
+      </div>
+    </div>
+
+    <button class="btn-primary" style="margin-top:14px;" onclick="saveProduct()">💾 Simpan Produk</button>
+  </div>
+</div>
+
+<!-- Modal Ubah PIN -->
+<div class="overlay" id="pinOverlay">
+  <div class="modal" style="max-width:360px;">
+    <div class="modal-head">
+      <h3>🔑 Ubah PIN Admin</h3>
+      <button class="close-btn" onclick="closeModal('pinOverlay')">×</button>
+    </div>
+    <div class="form-group">
+      <label>PIN Baru</label>
+      <input type="password" id="newPinInput" placeholder="Masukkan PIN baru">
+    </div>
+    <button class="btn-primary" onclick="changePin()">Simpan PIN Baru</button>
+  </div>
+</div>
+
+<!-- Modal Install -->
+<div class="overlay" id="installOverlay">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-head">
+      <h3>📲 Install FDS Admin</h3>
+      <button class="close-btn" onclick="closeModal('installOverlay')">×</button>
+    </div>
+    <p style="font-size:0.86rem;color:#334155;margin-bottom:8px;">Tambahkan panel admin ke layar utama HP Android atau Laptop Anda:</p>
+    <p style="font-size:0.84rem;color:#475569;">• <strong>Android (Chrome/Edge):</strong> Titik tiga (⋮) → Tambahkan ke layar utama.<br>• <strong>Laptop (Chrome/Edge):</strong> Klik ikon install di pojok kanan kolom URL.<br>• <strong>iOS (Safari):</strong> Ikon Share → Add to Home Screen.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "fds_catalog_v1";
+const PIN_KEY = "fds_admin_pin";
+
+const DEFAULT_PRODUCTS = [
+  { id: "p1", name: "LogSupir — Ekspedisi & Kargo", category: "Logistik & Lapangan", badge: "Best Seller", price: 49000, strike: 99000, desc: "Aplikasi pencatatan pengiriman kargo & armada untuk supir gudang (J&T, JNE, SPX, Lazada, Shopee).", features: ["Input resi & surat jalan cepat", "Rekap harian & bulanan", "Siap install PWA di Android"], demo: "", drive: "", pin: "LOGSUPIR26" },
+  { id: "p2", name: "GudangKu Pro — Penerimaan Barang & GRN", category: "Logistik & Lapangan", badge: "PWA Ready", price: 79000, strike: 149000, desc: "Kelola penerimaan barang gudang dan cetak bukti Goods Received Note (GRN) rapi otomatis.", features: ["Cetak & PDF GRN instan", "Riwayat barang masuk", "Mode offline tanpa kuota"], demo: "", drive: "", pin: "" },
+  { id: "p3", name: "AdminCore Field — Absensi GPS & Swafoto", category: "Logistik & Lapangan", badge: "PWA Ready", price: 99000, strike: 199000, desc: "Aplikasi absensi karyawan lapangan berbasis titik GPS, swafoto kamera, dan laporan tugas.", features: ["Absensi GPS & selfie", "Klaim reimburse & tugas", "Sinkronisasi data cepat"], demo: "", drive: "", pin: "" },
+  { id: "p4", name: "AdminCore Pro — Absensi & Kas/Bank", category: "Bisnis & Operasional", badge: "Terlengkap", price: 129000, strike: 249000, desc: "Dashboard admin terpadu untuk absensi tim, database bendahara, kas tunai, dan mutasi bank.", features: ["Rekap absensi & gaji", "Buku kas & bank rapi", "Ekspor CSV & JSON"], demo: "", drive: "", pin: "" },
+  { id: "p5", name: "OfficeSuite Pro — PWA Dokumen, Excel & Slide", category: "Bisnis & Operasional", badge: "PWA Ready", price: 69000, strike: 149000, desc: "Suite produktivitas kantor terintegrasi mirip Office langsung di browser (Word, Excel, Slide, Notes).", features: ["Mendukung DOCX, XLSX, CSV, PDF", "Auto-save lokal aman", "Presentasi & grafik Canvas"], demo: "", drive: "", pin: "" },
+  { id: "p6", name: "Kasir Laundry Offline PWA", category: "Bisnis & Operasional", badge: "Best Seller", price: 59000, strike: 119000, desc: "Aplikasi kasir dan pencatatan order laundry kiloan/satuan lengkap dengan nota WhatsApp.", features: ["Offline tanpa internet", "Status cucian & pelanggan", "Kirim nota ke WA pelanggan"], demo: "", drive: "", pin: "" },
+  { id: "p7", name: "StokKu — Manajemen Stok & Inventaris", category: "Bisnis & Operasional", badge: "UMKM", price: 49000, strike: 99000, desc: "Pantau stok barang masuk, keluar, dan peringatan stok menipis untuk toko maupun gudang kecil.", features: ["Scan & cari barang cepat", "Peringatan stok minimum", "Laporan mutasi rapi"], demo: "", drive: "", pin: "" },
+  { id: "p8", name: "LKPD Studio Pro — Generator Lembar Kerja SD", category: "Pendidikan", badge: "Favorit Guru", price: 79000, strike: 159000, desc: "Pembuat Lembar Kerja Peserta Didik (LKPD) Kurikulum Merdeka siap cetak untuk SD.", features: ["Format rapi siap cetak PDF", "Berbagai mata pelajaran SD", "Hemat waktu guru"], demo: "", drive: "", pin: "" },
+  { id: "p9", name: "Paket Modul Ajar SD/SMP Lengkap", category: "Pendidikan", badge: "Bundle", price: 99000, strike: 229000, desc: "Kumpulan modul ajar interaktif Kurikulum Merdeka berbagai mapel siap pakai & edit.", features: ["Siap pakai & edit", "Rapi per kelas & mapel", "Akses selamanya"], demo: "", drive: "", pin: "" },
+  { id: "p10", name: "Korektor & Sinkronisasi E-Rapor Otomatis", category: "Pendidikan", badge: "Terbaru", price: 89000, strike: 179000, desc: "Bantu guru menilai ujian siswa, rekap nilai otomatis, dan siapkan format E-Rapor lebih cepat.", features: ["Rekap nilai otomatis", "Statistik ketuntasan siswa", "Siap impor Excel"], demo: "", drive: "", pin: "" },
+  { id: "p11", name: "AfiliasiPro — Dasbor Komisi & Brankas Link", category: "Marketing & Finansial", badge: "PWA Ready", price: 49000, strike: 99000, desc: "Simpan semua link affiliate rapi, pantau performa konten, dan hitung estimasi komisi.", features: ["Brankas link rapi", "Catat komisi harian", "Ringan di HP Android"], demo: "", drive: "", pin: "AFILIASI26" },
+  { id: "p12", name: "BEPPro — Kalkulator Break-Even & Modal", category: "Marketing & Finansial", badge: "Best Seller", price: 39000, strike: 79000, desc: "Hitung titik impas (BEP), margin keuntungan, dan simulasi balik modal usaha lengkap dengan grafik.", features: ["Simulasi 3 skenario usaha", "Grafik interaktif otomatis", "Ekspor ringkasan ke WA"], demo: "", drive: "", pin: "BEP2026" },
+  { id: "p13", name: "DesignStudio — Mockup Kaos, PDL & Lanyard", category: "Marketing & Finansial", badge: "Kreatif", price: 79000, strike: 149000, desc: "Desain cepat mockup kaos, baju PDL lapangan, polo, dan lanyard 20mm langsung dari browser.", features: ["Atur warna & logo mudah", "Preset kaos/PDL/lanyard", "Unduh hasil PNG tajam"], demo: "", drive: "", pin: "" },
+  { id: "p14", name: "Bundle 15+1 Template CV ATS Estetik", category: "Template & E-Book", badge: "Hemat", price: 29000, strike: 79000, desc: "Paket 15+1 template CV ramah ATS & estetik siap edit untuk melamar kerja lebih percaya diri.", features: ["Format ramah sistem ATS", "Mudah diedit di HP/PC", "Bonus surat lamaran"], demo: "", drive: "", pin: "" }
+];
+
+let products = [];
+let deferredPrompt = null;
+
+function getPin() { return localStorage.getItem(PIN_KEY) || "2026"; }
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._t);
+  window._t = setTimeout(() => { t.style.display = "none"; }, 2200);
+}
+function formatRp(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
+
+function loadProducts() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch (e) {}
+  return DEFAULT_PRODUCTS.map(p => ({ ...p }));
+}
+function saveAll() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+  renderTable();
+}
+
+function login() {
+  const val = document.getElementById("pinInput").value.trim();
+  if (val === getPin()) {
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("app").style.display = "block";
+    products = loadProducts();
+    renderTable();
+  } else {
+    showToast("PIN salah! Default: 2026");
+  }
+}
+function logout() {
+  document.getElementById("pinInput").value = "";
+  document.getElementById("app").style.display = "none";
+  document.getElementById("loginScreen").style.display = "flex";
+}
+
+function renderTable() {
+  const q = document.getElementById("adminSearch").value.toLowerCase();
+  const list = products.filter(p => !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+
+  document.getElementById("statTotal").textContent = products.length;
+  document.getElementById("statDemo").textContent = products.filter(p => p.demo && p.demo.trim()).length;
+  document.getElementById("statDrive").textContent = products.filter(p => p.drive && p.drive.trim()).length;
+  document.getElementById("statCat").textContent = new Set(products.map(p => p.category)).size;
+
+  const tbody = document.getElementById("productTbody");
+  tbody.innerHTML = list.map(p => `
+    <tr>
+      <td><strong>${p.name}</strong><br><small style="color:#64748b">${p.badge || ""}</small></td>
+      <td>${p.category}</td>
+      <td><strong>${formatRp(p.price)}</strong></td>
+      <td>
+        <span class="pill ${p.demo ? 'pill-ok' : 'pill-warn'}">Demo: ${p.demo ? 'Ada' : 'Kosong'}</span>
+        <span class="pill ${p.drive ? 'pill-ok' : 'pill-warn'}">Drive: ${p.drive ? 'Ada' : 'Kosong'}</span>
+      </td>
+      <td>
+        <div class="actions">
+          <button class="act-btn act-copy" onclick="copyDelivery('${p.id}')">📋 Salin WA</button>
+          <button class="act-btn act-edit" onclick="editProduct('${p.id}')">Edit</button>
+          <button class="act-btn act-del" onclick="deleteProduct('${p.id}')">Hapus</button>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+}
+
+function openProductModal() {
+  document.getElementById("prodModalTitle").textContent = "Tambah Produk Baru";
+  document.getElementById("editId").value = "";
+  ["pName","pBadge","pPrice","pStrike","pDesc","pFeats","pDemo","pDrive","pPin"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("productOverlay").classList.add("open");
+}
+
+function editProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("prodModalTitle").textContent = "Edit Produk";
+  document.getElementById("editId").value = p.id;
+  document.getElementById("pName").value = p.name || "";
+  document.getElementById("pCat").value = p.category || "Bisnis & Operasional";
+  document.getElementById("pBadge").value = p.badge || "";
+  document.getElementById("pPrice").value = p.price || 0;
+  document.getElementById("pStrike").value = p.strike || 0;
+  document.getElementById("pDesc").value = p.desc || "";
+  document.getElementById("pFeats").value = Array.isArray(p.features) ? p.features.join(", ") : (p.features || "");
+  document.getElementById("pDemo").value = p.demo || "";
+  document.getElementById("pDrive").value = p.drive || "";
+  document.getElementById("pPin").value = p.pin || "";
+  document.getElementById("productOverlay").classList.add("open");
+}
+
+function saveProduct() {
+  const name = document.getElementById("pName").value.trim();
+  if (!name) return showToast("Nama produk wajib diisi!");
+  const id = document.getElementById("editId").value || ("p" + Date.now());
+  const obj = {
+    id,
+    name,
+    category: document.getElementById("pCat").value,
+    badge: document.getElementById("pBadge").value.trim(),
+    price: Number(document.getElementById("pPrice").value) || 0,
+    strike: Number(document.getElementById("pStrike").value) || 0,
+    desc: document.getElementById("pDesc").value.trim(),
+    features: document.getElementById("pFeats").value.split(",").map(s => s.trim()).filter(Boolean),
+    demo: document.getElementById("pDemo").value.trim(),
+    drive: document.getElementById("pDrive").value.trim(),
+    pin: document.getElementById("pPin").value.trim()
+  };
+  const idx = products.findIndex(x => x.id === id);
+  if (idx >= 0) products[idx] = obj;
+  else products.unshift(obj);
+  saveAll();
+  closeModal("productOverlay");
+  showToast("Produk berhasil disimpan!");
+}
+
+function deleteProduct(id) {
+  if (!confirm("Hapus produk ini dari katalog?")) return;
+  products = products.filter(x => x.id !== id);
+  saveAll();
+  showToast("Produk dihapus.");
+}
+
+function copyDelivery(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const msg = `Terima kasih sudah berbelanja di *Fahru Digital Studio*!
+
+Berikut akses produk Anda:
+📦 *Produk:* ${p.name}
+🔗 *Link Download:* ${p.drive || "(Belum diisi)"}
+🔑 *PIN Akses:* ${p.pin || "Tanpa PIN"}
+
+Jika ada kendala saat install atau penggunaan, silakan balas pesan ini. Semoga bermanfaat!`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(msg).then(() => showToast("Pesan pengiriman WA disalin!"));
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = msg;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast("Pesan pengiriman WA disalin!");
+  }
+}
+
+function changePin() {
+  const np = document.getElementById("newPinInput").value.trim();
+  if (np.length < 4) return showToast("PIN minimal 4 karakter.");
+  localStorage.setItem(PIN_KEY, np);
+  document.getElementById("newPinInput").value = "";
+  closeModal("pinOverlay");
+  showToast("PIN admin diperbarui!");
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "fds-katalog-backup.json";
+  a.click();
+  showToast("Backup JSON diunduh.");
+}
+
+document.getElementById("importFile").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (Array.isArray(data)) {
+        products = data;
+        saveAll();
+        showToast("Data katalog berhasil di-import!");
+      }
+    } catch (err) {
+      showToast("File JSON tidak valid.");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+document.getElementById("loginBtn").addEventListener("click", login);
+document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") login(); });
+document.getElementById("adminSearch").addEventListener("input", renderTable);
+
+// PWA Setup
+try {
+  function makeIcon(size) {
+    const c = document.createElement("canvas");
+    c.width = size; c.height = size;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = "#f59e0b";
+    ctx.font = `bold ${Math.round(size * 0.28)}px sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("FDS", size / 2, size * 0.42);
+    ctx.fillStyle = "#ef4444";
+    ctx.fillRect(size * 0.22, size * 0.62, size * 0.56, size * 0.2);
+    ctx.fillStyle = "#fff";
+    ctx.font = `bold ${Math.round(size * 0.12)}px sans-serif`;
+    ctx.fillText("ADMIN", size / 2, size * 0.72);
+    return c.toDataURL("image/png");
+  }
+  const manifest = {
+    name: "FDS Admin — Panel Kendali & Brankas",
+    short_name: "FDS Admin",
+    start_url: "./admin.html",
+    display: "standalone",
+    background_color: "#f1f5f9",
+    theme_color: "#0f172a",
+    icons: [
+      { src: makeIcon(192), sizes: "192x192", type: "image/png" },
+      { src: makeIcon(512), sizes: "512x512", type: "image/png" }
+    ]
+  };
+  const mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+  const link = document.createElement("link");
+  link.rel = "manifest";
+  link.href = URL.createObjectURL(mBlob);
+  document.head.appendChild(link);
+} catch (e) {}
+
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
+document.getElementById("installBtn").addEventListener("click", async () => {
+  if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
+  else openModal("installOverlay");
+});
+</script>
+</body>
+</html>
